@@ -1,0 +1,22 @@
+息壤（Xirang）净室研发、内置数据合规与第三方组件声明 / Clean-Room, Data Provenance & Third-Party Notice
+
+本文件说明息壤（Xirang）与官方自研产品包的独立净室研发边界、随包内置基础数据的合法来源以及第三方开源依赖组件的归属声明。
+
+一、净室独立研发与无传染性声明（Clean-Room Implementation Notice）
+
+1. 独立创作边界：息壤（Xirang）的宿主内核（Go）、包编译器、可视化工作台与画布（TypeScript/React）以及全部官方业务与契约产品包（涵盖总账财务、电子凭证、销售、采购、库存、制造、离散产能排程、质量、固定资产、人力资源、客户关系、售后工单、项目管理、现场物联、企业主数据、门户网站及语音通信网关）的全部源代码与声明式 YAML 模型（对象、视图、工作流、权限、导览剧本与操作手册）均系许强主导下的独立净室（Clean-Room）原创实现。
+2. 领域概念与代码表达隔离：企业资源计划（ERP）、制造执行（MES）及客户管理领域的通用业务名词、会计恒等式与标准单据流程（如订单到收款、采购到付款、BOM 物料清单、MRP 净需求计算、工单领料完工）属于行业通用业务思想与公共知识范畴。本软件未复制、未衍生、亦未静态或动态链接任何受 GPL-3.0、AGPL-3.0 或 SSPL 约束的第三方管理系统（如 Frappe / ERPNext、Odoo 等）源代码。
+
+二、内置标准数据集与演示种子合规溯源（Embedded Datasets & Seed Data Provenance）
+
+1. 国家与地区标准字典（`geo.country`）：国家与地区双字母/三字母/数字编码依据 ISO 3166-1 国际标准；多语言显示名称整理自 Unicode CLDR（Common Locale Data Repository）v49，遵循 Unicode License v3 许可（详见 `packages/geo/NOTICE.md`）。
+2. 中国行政区划数据（`geo.division`）：中国县级以上行政区划六位代码、名称与层级关系取自中华人民共和国民政部公开发布的行政区划代码政府公文，属不受著作权限制的公共领域法定标准信息；涉香港、澳门、台湾地区之命名表述严格遵循中国大陆法定通行规范。
+3. 会计准则科目与法定财务报表格式（`accounting/data/*`、`evoucher/data/*`）：会计科目表、会企 01/02/03 财务报表行次公式及电子凭证入账映射规则，系依据中华人民共和国财政部公开发布的《企业会计准则》（CAS）、《电子凭证会计数据标准》及国际财务报告准则（IFRS / IAS 1）公共会计制度标准独立编排。
+4. 法定计量单位体系（`uom`）：量纲与换算系数依据国际单位制（SI）及国家法定计量单位公开标准独立编排。
+5. 沙箱演示种子数据（`packages/*/seed.yaml`）：各产品包内置的演示企业、往来客商、统一社会信用代码、税号、姓名、电话号码、电子邮箱、地址与业务单据均为纯虚构测试样本，不涉及任何真实自然人个人信息（符合《中华人民共和国个人信息保护法》要求），亦不包含任何第三方非公开商业数据。
+
+三、第三方开源软件组件归属声明（Third-Party Open-Source Software Notices）
+
+本软件编译制品在各自原始开源许可证允许的范围内使用了以下主要第三方开源库（各组件版权归其各自原作者所有，完整许可证文本随发行文档或源码依赖清单提供）：
+- Go 后端依赖：`jackc/pgx/v5` (MIT)、`pion/webrtc/v4` 及 `pion/*` 系列组件 (MIT)、`tetratelabs/wazero` (Apache-2.0)、`minio/minio-go/v7` 对象存储客户端 SDK (Apache-2.0；注：本软件不包含亦不分受 AGPLv3 约束的 MinIO 服务端程序)、`coreos/go-oidc/v3` (Apache-2.0)、`opentelemetry-go` (Apache-2.0)、`google.golang.org/grpc` 与 `protobuf` (Apache-2.0 / BSD-3-Clause)、`emiago/sipgo` (MPL-2.0 / 独立库引用未修改文件)、`golang.org/x/*` (BSD-3-Clause)、`go.yaml.in/yaml` (MIT / Apache-2.0)。
+- 前端运行时依赖：`react` 与 `react-dom` (MIT)、`@codemirror/*` 与 `@lezer/*` (MIT)、`@xyflow/react` (MIT)、`recharts` 与 `d3-*` (MIT / ISC)、`@heroicons/react` (MIT)、`@stylexjs/stylex` (MIT)、`elkjs` (EPL-2.0，仅以未修改标准软件包调用)、`pdfjs-dist` (Apache-2.0)。
